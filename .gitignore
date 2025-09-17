@@ -1,0 +1,9 @@
+# Xcode build files
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.DS_Store
+
+# Swift Package Manager
+.build/
+
