@@ -1,0 +1,40 @@
+//
+//  Person.swift
+//  Assignment-1
+//
+//  Created by Mannatpreet Singh Khurana on 2025-09-17.
+//
+
+import Foundation
+
+class Person  {
+    private var id: UUID
+    private var name: String
+    private var address: String
+    private var province: String
+    private var postalCode : String
+    private(set) var accounts: [Account]
+    
+    init(id: UUID, name: String, address: String, province: String, postalCode: String) {
+        self.id = UUID()
+        self.name = name
+        self.address = address
+        self.province = province
+        self.postalCode = postalCode
+        self.accounts = []
+    }
+    
+    func getId() -> UUID {
+        return self.id
+    }
+    
+    func addAccount(acc: Account) -> String {
+        var account = Account(name: acc.personName)
+        accounts.append(account)
+        return "New account added!"
+    }
+    
+    func listAccounts() -> [Account] {
+        return accounts
+    }
+}

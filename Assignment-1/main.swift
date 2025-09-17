@@ -9,11 +9,6 @@ import Foundation
 
 print("Hello, World!")
 
-enum TransactionCategory {
-    case Expense
-    case Income
-}
-
 
 
 

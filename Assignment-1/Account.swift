@@ -7,46 +7,16 @@
 
 import Foundation
 
-enum BankAccount {
-    case savings
-    case chequing
-    case business
-    case investment
-    case student
-    case joint
-}
-
 class Account {
     private var id: UUID
-    var accountName : String
-    var accountType : BankAccount
+    var personName : String
     private(set) var transactions: [Transaction]
-    var balance: Double {
-        var total = 0.0
-        for i in transactions {
-            total += i.amount
-        }
-        
-        return total < 0 ? 0 : total
-    }
+    var balance: Double
     
-    init(accountName: String, accountType: BankAccount) {
+    init(name personName: String) {
         self.id = UUID()
-        self.accountName = accountName
-        self.accountType = accountType
+        self.personName = personName
         self.transactions = []
+        self.balance = 0.0
     }
-}
-
-class AccountManager {
-    private(set) var accounts: [Account] = []
-    
-    func addAccount(name accountName: String, type accountType: BankAccount) -> Void {
-        var account = Account(name, type)
-        accounts.append(account)
-    }
-     
-    
-    
-    
 }
