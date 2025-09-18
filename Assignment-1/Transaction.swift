@@ -29,7 +29,7 @@ struct Transaction {
     var fromPerson: UUID?
     var toPerson: UUID?
     
-    init(id: UUID, amount: Double, date: Date, transactionCategory: TransactionCategory? = nil, transactionType: TransactionType, fromPerson: UUID? = nil, toPerson: UUID? = nil) {
+    init(amount: Double, transactionCategory: TransactionCategory? = nil, transactionType: TransactionType, fromPerson: UUID? = nil, toPerson: UUID? = nil) {
         self.id = UUID()
         self.amount = amount
         self.date = Date()
@@ -38,5 +38,7 @@ struct Transaction {
         self.fromPerson = fromPerson
         self.toPerson = toPerson
     }
+    
+    
 }
 
