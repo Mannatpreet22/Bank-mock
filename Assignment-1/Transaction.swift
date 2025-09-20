@@ -10,8 +10,9 @@ import Foundation
 enum TransactionCategory: String {
     case food
     case rent
-    case subscriptions
+    case sub
     case travel
+    case util
     case other
 }
 
@@ -38,7 +39,4 @@ struct Transaction {
         self.fromPerson = fromPerson
         self.toPerson = toPerson
     }
-    
-    
 }
-

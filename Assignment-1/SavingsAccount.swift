@@ -7,27 +7,17 @@
 import Foundation
 
 class SavingsAccount: Account {
-    override func deposit(amount: Double, fromPerson: UUID? = nil) -> Bool {
-        guard amount > 0 else {
-            return false
-        }
-        
-        let transaction = Transaction(amount: amount, transactionType: .income, fromPerson: fromPerson)
-        transactions.append(transaction)
-        return true
-    }
+  override var accountType: String {
+    "Savings Account"
+  }
+  private let withdrawalFee: Double = 2.0
+
+  override func withdraw(amount: Double, transactionCategory: TransactionCategory? = nil) -> Bool {
+    let total: Double = amount + withdrawalFee
     
-    override func withdraw(amount: Double, toPerson: UUID? = nil, transactionCategory: TransactionCategory? = nil) -> Bool {
-        guard amount > 0 else {
-            return false
-        }
-        
-        guard amount <= balance else {
-            return false
-        }
-        
-        let transaction = Transaction(amount: -amount, transactionType: .expense, fromPerson: getId(), toPerson: toPerson)
-        transactions.append(transaction)
-        return true
+    if super.withdraw(amount: total) {
+      return true
     }
+    return false
+  }
 }
